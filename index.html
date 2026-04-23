@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English as a Global Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060816;
+      --text: #f5f7ff;
+      --muted: #aeb8d2;
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --accent-4: #f9a8d4;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 30px 100px rgba(0,0,0,0.4);
+      --radius: 26px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(125,211,252,0.18), transparent 0 24%),
+        radial-gradient(circle at 82% 14%, rgba(167,139,250,0.18), transparent 0 22%),
+        radial-gradient(circle at 50% 85%, rgba(52,211,153,0.14), transparent 0 24%),
+        linear-gradient(180deg, #040611 0%, #09101f 38%, #0b1024 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 52%, transparent 100%);
+      opacity: 0.34;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(125,211,252,0.08), transparent 18%),
+        radial-gradient(circle at 75% 20%, rgba(167,139,250,0.08), transparent 16%),
+        radial-gradient(circle at 55% 75%, rgba(52,211,153,0.05), transparent 18%);
+      filter: blur(20px);
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 10, 22, 0.58);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(125,211,252,0.35), rgba(167,139,250,0.32));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero {
+      position: relative;
+      padding: 48px 0 58px;
+      overflow: clip;
+    }
+
+    .hero-blur,
+    .hero-blur-2,
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .hero-blur {
+      width: 380px;
+      height: 380px;
+      left: -120px;
+      top: 110px;
+      background: radial-gradient(circle, rgba(125,211,252,0.22), transparent 68%);
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    .hero-blur-2 {
+      width: 420px;
+      height: 420px;
+      right: -140px;
+      top: 40px;
+      background: radial-gradient(circle, rgba(167,139,250,0.2), transparent 68%);
+      animation: floatBlob 10s ease-in-out infinite reverse;
+    }
+
+    .hero-ring {
+      width: 520px;
+      height: 520px;
+      right: 8%;
+      top: 80px;
+      border: 1px solid rgba(255,255,255,0.08);
+      filter: none;
+      animation: rotateSlow 20s linear infinite;
+    }
+
+    @keyframes floatBlob {
+      0%,100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-18px) translateX(14px); }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-topline {
+      font-size: clamp(42px, 7.2vw, 112px);
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+      margin: 0 0 22px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .hero-topline span {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffffff 0%, #9bdcff 22%, #c3b5ff 46%, #8df0cc 68%, #f9a8d4 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(167,139,250,0.2);
+      transition: background-position 0.7s ease, filter 0.35s ease, transform 0.35s ease;
+      cursor: default;
+    }
+
+    .hero-topline span:hover {
+      background-position: 100% 50%;
+      filter: drop-shadow(0 0 18px rgba(125,211,252,0.28));
+      transform: translateY(-2px);
+    }
+
+    .ticker-wrap {
+      position: relative;
+      margin: 0 auto 18px;
+      max-width: 1100px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+    }
+
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 18px;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 10px rgba(125,211,252,0.35);
+      flex: 0 0 auto;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .hero-shell {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-left,
+    .hero-right,
+    .card,
+    .impact-card,
+    .fact-item,
+    .summary-card,
+    .timeline-item,
+    .footer-box {
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-left {
+      position: relative;
+      border-radius: 34px;
+      padding: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -60px -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125,211,252,0.16), transparent 70%);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5.2vw, 74px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      max-width: 720px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #f4f7fb 0%, #9ddcff 35%, #b69cff 68%, #8bf2cb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+      margin: 22px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-stats-line {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .micro-stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .micro-stat strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -0.05em;
+      margin-bottom: 6px;
+    }
+
+    .micro-stat span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      color: #05101d;
+      background: linear-gradient(135deg, #7dd3fc, #c4b5fd);
+      box-shadow: 0 18px 44px rgba(125,211,252,0.2);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      overflow: hidden;
+      min-height: 610px;
+    }
+
+    .hero-right::after {
+      content: "";
+      position: absolute;
+      inset: auto -25% -30% auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,168,212,0.22), transparent 70%);
+      filter: blur(12px);
+    }
+
+    .world-map {
+      position: relative;
+      height: 240px;
+      margin-bottom: 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(125,211,252,0.08), transparent 22%),
+        radial-gradient(circle at 78% 30%, rgba(167,139,250,0.08), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(52,211,153,0.07), transparent 22%),
+        rgba(255,255,255,0.03);
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .map-header {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .map-header strong {
+      font-size: 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .map-header span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .world-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-glow {
+      fill: none;
+      stroke: rgba(255,255,255,0.08);
+      stroke-width: 1;
+    }
+
+    .continent-shape {
+      fill: rgba(255,255,255,0.05);
+      stroke: rgba(255,255,255,0.075);
+      stroke-width: 1;
+    }
+
+    .country-shape {
+      fill: rgba(125,211,252,0.22);
+      stroke: rgba(255,255,255,0.16);
+      stroke-width: 1.2;
+      transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+      cursor: pointer;
+    }
+
+    .country-shape:hover,
+    .country-shape.active {
+      fill: rgba(167,139,250,0.44);
+      stroke: rgba(255,255,255,0.95);
+      filter: drop-shadow(0 0 10px rgba(125,211,252,0.2));
+      transform: translateY(-1px);
+    }
+
+    .country-label {
+      fill: rgba(255,255,255,0.74);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .map-tooltip {
+      position: absolute;
+      min-width: 180px;
+      max-width: 220px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(6, 10, 24, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -110%);
+      transition: opacity 0.18s ease;
+      z-index: 5;
+    }
+
+    .map-tooltip.visible { opacity: 1; }
+
+    .map-tooltip strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .map-tooltip span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .map-tooltip .value {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .mini-map {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .floating-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 26px;
+      padding: 18px;
+      overflow: hidden;
+      min-height: 165px;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .floating-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125,211,252,0.28);
+    }
+
+    .floating-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .floating-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .floating-card .big {
+      margin-top: 18px;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .pulse {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(125,211,252,0.35);
+      animation: pulse 3.5s infinite ease-out;
+    }
+
+    .pulse.one { width: 120px; height: 120px; top: -18px; right: -12px; }
+    .pulse.two { width: 180px; height: 180px; bottom: -40px; left: -32px; animation-delay: 1.1s; }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    main section { padding: 42px 0; }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 790px;
+      margin-bottom: 24px;
+    }
+
+    .label {
+      display: inline-block;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .stats-grid,
+    .reasons-grid,
+    .facts-grid,
+    .impact-grid,
+    .summary-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto auto 0 0;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(125,211,252,0.14), transparent 72%);
+      pointer-events: none;
+    }
+
+    .stat-value {
+      font-size: clamp(38px, 4vw, 60px);
+      font-weight: 900;
+      letter-spacing: -0.07em;
+      margin-bottom: 10px;
+    }
+
+    .count-up {
+      display: inline-block;
+      min-width: 1ch;
+    }
+
+    .stat-title {
+      font-size: 15px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .stat-note,
+    .card p,
+    .timeline-text,
+    .impact-card p,
+    .fact-item p,
+    .summary-card p,
+    .footer-note {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .reasons-grid {
+      grid-template-columns: 1.04fr 0.96fr;
+      align-items: start;
+      margin-top: 18px;
+    }
+
+    .timeline { display: grid; gap: 16px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-year {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-item h3,
+    .impact-card h3,
+    .fact-item h3,
+    .summary-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .impact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .impact-card,
+    .fact-item,
+    .summary-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 220px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::after,
+    .fact-item::after,
+    .summary-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167,139,250,0.11), transparent 70%);
+      pointer-events: none;
+    }
+
+    .facts-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .fact-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(125,211,252,0.14);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quote-box {
+      margin-top: 20px;
+      padding: 30px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(125,211,252,0.14), rgba(167,139,250,0.15), rgba(52,211,153,0.1));
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    footer { padding: 50px 0 72px; }
+
+    .footer-box {
+      padding: 30px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-box strong {
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      will-change: transform, opacity;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-shell,
+      .reasons-grid,
+      .stats-grid,
+      .facts-grid,
+      .summary-grid,
+      .impact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-shell { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 980px) {
+      .hero-topline {
+        white-space: normal;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        min-height: 70px;
+        padding: 10px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links { gap: 6px; }
+
+      .stats-grid,
+      .facts-grid,
+      .summary-grid,
+      .impact-grid,
+      .reasons-grid,
+      .mini-map,
+      .hero-stats-line { grid-template-columns: 1fr; }
+
+      .hero { padding-top: 34px; }
+      .hero p, .section-header p { font-size: 16px; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .hero-right { min-height: auto; }
+      .hero-left, .hero-right { padding: 22px; }
+      .world-map { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">EN</div>
+        <span>English as a Global Language</span>
+      </div>
+      <div class="nav-links">
+        <a href="#why">Почему?</a>
+        <a href="#stats">Статистика</a>
+        <a href="#spheres">Сферы</a>
+        <a href="#facts">Факты</a>
+        <a href="#final">Вывод</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-blur"></div>
+    <div class="hero-blur-2"></div>
+    <div class="hero-ring"></div>
+
+    <div class="container">
+      <div class="reveal visible">
+        <div class="hero-topline"><span>Do you speak English?</span></div>
+      </div>
+
+      <div class="ticker-wrap reveal visible" aria-hidden="true">
+        <div class="ticker">
+          <div class="ticker-track">
+            <span>English</span><span class="ticker-dot"></span>
+            <span>Global Language</span><span class="ticker-dot"></span>
+            <span>Communication</span><span class="ticker-dot"></span>
+            <span>Internet</span><span class="ticker-dot"></span>
+            <span>Science</span><span class="ticker-dot"></span>
+            <span>Travel</span><span class="ticker-dot"></span>
+            <span>Business</span><span class="ticker-dot"></span>
+            <span>Culture</span><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-track">
+            <span>English</span><span class="ticker-dot"></span>
+            <span>Global Language</span><span class="ticker-dot"></span>
+            <span>Communication</span><span class="ticker-dot"></span>
+            <span>Internet</span><span class="ticker-dot"></span>
+            <span>Science</span><span class="ticker-dot"></span>
+            <span>Travel</span><span class="ticker-dot"></span>
+            <span>Business</span><span class="ticker-dot"></span>
+            <span>Culture</span><span class="ticker-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-shell">
+        <div class="hero-left reveal visible">
+          <h1>
+            Why did <span class="gradient-text">English</span><br>
+            become the language<br>
+            of global communication?
+          </h1>
+          <p>
+            Английский объединяет людей в науке, бизнесе, интернете, путешествиях и международном общении.
+            Сегодня это не просто школьный предмет, а удобный общий язык, который помогает людям из разных стран понимать друг друга.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#stats">Смотреть статистику</a>
+            <a class="btn btn-secondary" href="#final">Читать вывод</a>
+          </div>
+
+          <div class="hero-stats-line">
+            <div class="micro-stat">
+              <strong><span class="count-up" data-target="2.3" data-suffix="B">0</span></strong>
+              <span>людей в мире говорят на английском как на родном, втором или иностранном языке</span>
+            </div>
+            <div class="micro-stat">
+              <strong><span class="count-up" data-target="49.6" data-suffix="%">0</span></strong>
+              <span>контента сайтов публикуется на английском, что делает его доминирующим в интернете</span>
+            </div>
+            <div class="micro-stat">
+              <strong><span class="count-up" data-target="70" data-suffix="+">0</span></strong>
+              <span>стран и территорий используют английский как официальный язык</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="world-map">
+            <div class="map-header">
+              <strong>English speakers by country</strong>
+              <span>Hover over highlighted countries</span>
+            </div>
+            <div class="map-tooltip" id="mapTooltip" aria-hidden="true"></div>
+            <svg viewBox="0 0 760 320" role="img" aria-label="World map with selected countries and estimated English speakers">
+              <ellipse class="map-glow" cx="380" cy="160" rx="332" ry="118"></ellipse>
+
+              <path class="continent-shape" d="M70 118 C92 100, 126 92, 154 100 C176 106, 194 122, 206 138 C198 148, 188 156, 176 162 C156 172, 126 174, 104 164 C82 154, 68 138, 70 118 Z"></path>
+              <path class="continent-shape" d="M176 184 C188 176, 202 174, 214 178 C224 182, 228 192, 224 202 C218 214, 202 220, 188 214 C176 208, 170 194, 176 184 Z"></path>
+              <path class="continent-shape" d="M282 82 C292 74, 308 72, 320 78 C328 84, 330 96, 324 106 C314 118, 298 120, 286 112 C278 106, 276 92, 282 82 Z"></path>
+              <path class="continent-shape" d="M294 112 C320 100, 360 98, 392 108 C422 118, 444 138, 456 164 C468 190, 468 214, 452 234 C428 258, 390 266, 356 258 C326 252, 304 234, 292 206 C282 182, 282 138, 294 112 Z"></path>
+              <path class="continent-shape" d="M448 116 C474 104, 510 104, 540 112 C568 120, 590 136, 612 154 C634 172, 652 194, 650 212 C648 226, 630 236, 606 238 C572 240, 540 226, 516 210 C492 194, 474 172, 458 152 C448 140, 444 126, 448 116 Z"></path>
+              <path class="continent-shape" d="M610 246 C626 238, 646 238, 664 244 C678 250, 688 260, 684 270 C678 282, 656 286, 636 282 C620 278, 606 268, 606 258 C606 254, 608 250, 610 246 Z"></path>
+
+              <path class="country-shape" data-country="United States" data-speakers="299.3 million" data-note="Estimated English speakers" d="M84 110 C96 100, 118 96, 144 98 C168 100, 190 108, 204 120 L198 132 L178 142 L152 144 L124 142 L100 136 L84 126 Z"></path>
+              <text class="country-label" x="118" y="120">USA</text>
+
+              <path class="country-shape" data-country="Brazil" data-speakers="5.2 million" data-note="High-proficiency speakers only; broader estimates vary" d="M186 184 C196 176, 214 176, 230 184 C244 192, 252 208, 248 224 C242 240, 228 252, 212 252 C198 250, 186 240, 180 226 C176 214, 178 194, 186 184 Z"></path>
+              <text class="country-label" x="192" y="172">BR</text>
+
+              <path class="country-shape" data-country="United Kingdom" data-speakers="63.7 million" data-note="Estimated English speakers" d="M292 84 C298 80, 306 80, 310 86 C312 92, 308 100, 300 102 C294 102, 290 96, 290 90 Z"></path>
+              <text class="country-label" x="280" y="76">UK</text>
+
+              <path class="country-shape" data-country="France" data-speakers="38.6 million" data-note="Estimated English speakers" d="M302 130 C312 124, 324 124, 332 132 C334 142, 328 150, 316 152 C306 150, 300 140, 302 130 Z"></path>
+              <text class="country-label" x="292" y="164">FR</text>
+
+              <path class="country-shape" data-country="Germany" data-speakers="45.9 million" data-note="Estimated English speakers" d="M324 112 C334 108, 344 110, 350 118 C350 128, 342 136, 332 136 C324 132, 320 122, 324 112 Z"></path>
+              <text class="country-label" x="316" y="102">DE</text>
+
+              <path class="country-shape" data-country="Nigeria" data-speakers="125.0 million" data-note="Estimated English speakers" d="M330 188 C340 184, 350 186, 356 194 C356 204, 348 212, 336 212 C328 208, 324 198, 330 188 Z"></path>
+              <text class="country-label" x="320" y="182">NG</text>
+
+              <path class="country-shape" data-country="Pakistan" data-speakers="108.0 million" data-note="Estimated English speakers" d="M456 136 C466 132, 476 136, 480 144 C478 154, 470 160, 460 158 C454 154, 450 144, 456 136 Z"></path>
+              <text class="country-label" x="444" y="126">PK</text>
+
+              <path class="country-shape" data-country="India" data-speakers="129.3 million" data-note="Estimated English speakers" d="M480 146 C494 138, 510 140, 522 150 C528 162, 526 178, 514 192 C500 200, 486 198, 474 188 C468 176, 470 156, 480 146 Z"></path>
+              <text class="country-label" x="482" y="132">India</text>
+
+              <path class="country-shape" data-country="Philippines" data-speakers="70.1 million" data-note="Estimated English speakers" d="M604 166 C610 162, 616 164, 620 170 C620 176, 616 182, 610 184 C604 182, 600 174, 604 166 Z"></path>
+              <text class="country-label" x="596" y="156">PH</text>
+
+              <path class="country-shape" data-country="Indonesia" data-speakers="86.0 million" data-note="Estimated English speakers" d="M548 226 C566 220, 592 220, 616 224 C624 226, 628 232, 622 236 C604 242, 576 244, 552 240 C544 238, 542 230, 548 226 Z"></path>
+              <text class="country-label" x="562" y="216">ID</text>
+
+              <path class="country-shape" data-country="Japan" data-speakers="35.3 million" data-note="Estimated English speakers" d="M656 138 C662 134, 668 136, 672 144 C670 152, 664 158, 658 156 C654 150, 652 144, 656 138 Z"></path>
+              <text class="country-label" x="650" y="126">JP</text>
+            </svg>
+          </div>
+
+          <div class="mini-map">
+            <div class="floating-card">
+              <div class="pulse one"></div>
+              <h3>Мировое общение</h3>
+              <p>Английский часто используют люди с разными родными языками как нейтральный и удобный способ общения.</p>
+              <div class="big">Lingua<br>franca</div>
+            </div>
+            <div class="floating-card">
+              <h3>Интернет</h3>
+              <p>Английский доминирует в цифровой среде, на международных сайтах и в глобальных сервисах.</p>
+              <div class="big">49.6%</div>
+            </div>
+            <div class="floating-card">
+              <h3>Международные профессии</h3>
+              <p>Он нужен в авиации, технологиях, образовании, туризме и международном бизнесе.</p>
+              <div class="big">Science<br>Business<br>Travel</div>
+            </div>
+            <div class="floating-card">
+              <div class="pulse two"></div>
+              <h3>Масштаб</h3>
+              <p>Во всём мире на английском говорят миллиарды людей — как носители и как второй язык.</p>
+              <div class="big">2.3B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="why">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Почему английский стал глобальным</span>
+          <h2>Глобальный язык появляется там, где нужен общий мост между странами.</h2>
+          <p>
+            Английский стал таким мостом не случайно. Историческое влияние Великобритании, затем экономическая и культурная сила США,
+            развитие интернета, международной науки и бизнеса сделали его самым удобным языком для общения на международном уровне.
+          </p>
+        </div>
+
+        <div class="reasons-grid">
+          <div class="timeline reveal">
+            <div class="timeline-item">
+              <div class="timeline-year">История</div>
+              <div>
+                <h3>Британское влияние</h3>
+                <p class="timeline-text">В прошлом Британская империя распространила английский на разные континенты, и он закрепился в образовании, управлении и торговле.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">XX век</div>
+              <div>
+                <h3>США, технологии и массовая культура</h3>
+                <p class="timeline-text">После этого английский усилился благодаря американской экономике, кино, музыке, науке, IT и международным брендам.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Сегодня</div>
+              <div>
+                <h3>Практичность</h3>
+                <p class="timeline-text">Людям нужен единый язык для конференций, переписки, перелётов, исследований и общения в сети. Английский оказался самым распространённым вариантом.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3 style="margin-top:0; font-size:28px; letter-spacing:-0.04em;">Главная идея проекта</h3>
+            <p>
+              Английский — глобальный язык не потому, что он «лучше» других, а потому, что он стал самым удобным инструментом международного общения.
+              Чем больше людей его изучали, тем полезнее он становился. Так появился эффект масштаба: язык, который знают многие, начинают учить ещё больше людей.
+            </p>
+            <div class="quote-box">
+              “English is not replacing all languages. It works as a common language when people need to understand one another quickly.”
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Статистика</span>
+          <h2>Цифры показывают, что английский давно вышел за границы одной страны.</h2>
+          <p>
+            Эти показатели объясняют, почему английский так заметен в интернете, международной коммуникации и повседневной жизни миллионов людей.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="card reveal">
+            <div class="stat-value"><span class="count-up" data-target="2.3" data-suffix="B">0</span></div>
+            <div class="stat-title">людей говорят на английском</div>
+            <p class="stat-note">По современным оценкам, это один из самых распространённых языков мира по общему числу говорящих.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="stat-value">#1</div>
+            <div class="stat-title">по общему числу говорящих</div>
+            <p class="stat-note">Когда учитывают и носителей, и тех, кто выучил язык позже, английский занимает первое место в мире.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="stat-value"><span class="count-up" data-target="49.6" data-suffix="%">0</span></div>
+            <div class="stat-title">контента сайтов — на английском</div>
+            <p class="stat-note">Это делает английский главным языком цифровой среды и глобального интернета.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="stat-value"><span class="count-up" data-target="70" data-suffix="+">0</span></div>
+            <div class="stat-title">стран и территорий используют английский официально</div>
+            <p class="stat-note">Это усиливает его роль в дипломатии, образовании, бизнесе и государственном управлении.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="spheres">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Где это видно</span>
+          <h2>Английский стал общим языком в ключевых сферах современной жизни.</h2>
+          <p>
+            Чем важнее сфера для мира, тем выше шанс, что для общения там используют английский. Особенно это заметно в международных профессиях и цифровой среде.
+          </p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card reveal">
+            <h3>Наука и образование</h3>
+            <p>Множество научных статей, конференций, курсов и программ обучения публикуются на английском. Знание языка даёт прямой доступ к современным исследованиям и международному обучению.</p>
+          </div>
+          <div class="impact-card reveal">
+            <h3>Бизнес и карьера</h3>
+            <p>Международные компании используют английский для переговоров, презентаций, документации, найма и работы глобальных команд.</p>
+          </div>
+          <div class="impact-card reveal">
+            <h3>Авиация и транспорт</h3>
+            <p>В международной авиации английский играет критически важную роль для безопасности и чёткой связи между пилотами и диспетчерами.</p>
+          </div>
+          <div class="impact-card reveal">
+            <h3>Интернет и медиа</h3>
+            <p>Большая часть популярных сайтов, цифровых сервисов, видео, инструкций, IT-ресурсов и международных сообществ использует английский как основной язык.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facts">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Факты</span>
+          <h2>Коротко: почему именно английский?</h2>
+          <p>
+            Не из-за одного события, а из-за сочетания истории, экономики, интернета, науки и удобства международного общения.
+          </p>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-item reveal">
+            <div class="fact-badge">01</div>
+            <h3>Его учат почти везде</h3>
+            <p>Во многих странах английский — главный иностранный язык в школе, поэтому у людей уже есть база для международного общения.</p>
+          </article>
+          <article class="fact-item reveal">
+            <div class="fact-badge">02</div>
+            <h3>Он полезен на практике</h3>
+            <p>Туризм, стажировки, международные экзамены, работа с технологиями и онлайн-обучение часто требуют именно английского.</p>
+          </article>
+          <article class="fact-item reveal">
+            <div class="fact-badge">03</div>
+            <h3>Он экономит время</h3>
+            <p>Когда люди из разных стран не знают языки друг друга, английский становится самым вероятным общим вариантом.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="final">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Вывод</span>
+          <h2>Английский — это язык доступа к миру.</h2>
+          <p>
+            Он помогает учиться, путешествовать, работать, искать информацию, участвовать в глобальных проектах и понимать людей из других стран.
+            Именно поэтому английский сегодня считается глобальным языком общения.
+          </p>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card reveal">
+            <h3>Для школьника</h3>
+            <p>Английский открывает доступ к знаниям, олимпиадам, курсам, фильмам, играм и международным возможностям.</p>
+          </article>
+          <article class="summary-card reveal">
+            <h3>Для общества</h3>
+            <p>Он помогает людям быстрее договариваться, обмениваться идеями и работать вместе, даже если их родные языки разные.</p>
+          </article>
+          <article class="summary-card reveal">
+            <h3>Для будущего</h3>
+            <p>Скорее всего, английский ещё долго останется главным вспомогательным языком глобального общения.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box reveal">
+        <strong>Project idea</strong>
+        <p class="footer-note">English became global because it is practical, widespread, and deeply connected with international communication, science, travel, technology, and the internet.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const animatedCounters = new WeakSet();
+
+    const formatCounterValue = (value, suffix, decimals) => {
+      const fixed = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+      return fixed + suffix;
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const el = entry.target;
+        if (animatedCounters.has(el)) return;
+        animatedCounters.add(el);
+
+        const target = parseFloat(el.dataset.target || '0');
+        const suffix = el.dataset.suffix || '';
+        const decimals = Number.isInteger(target) ? 0 : 1;
+        const duration = 1700;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = formatCounterValue(current, suffix, decimals);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.45 });
+
+    document.querySelectorAll('.count-up').forEach(el => counterObserver.observe(el));
+
+    const tooltip = document.getElementById('mapTooltip');
+    const mapCountries = document.querySelectorAll('.country-shape');
+
+    const showTooltip = (event, el) => {
+      if (!tooltip) return;
+      const mapBox = el.closest('.world-map').getBoundingClientRect();
+      const x = event.clientX - mapBox.left;
+      const y = event.clientY - mapBox.top;
+
+      tooltip.innerHTML = `
+        <strong>${el.dataset.country}</strong>
+        <span>${el.dataset.note}</span>
+        <span class="value">${el.dataset.speakers}</span>
+      `;
+
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+      tooltip.classList.add('visible');
+
+      mapCountries.forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+    mapCountries.forEach(el => {
+      el.addEventListener('mousemove', (event) => showTooltip(event, el));
+      el.addEventListener('mouseenter', (event) => showTooltip(event, el));
+      el.addEventListener('mouseleave', () => {
+        if (tooltip) tooltip.classList.remove('visible');
+        el.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
